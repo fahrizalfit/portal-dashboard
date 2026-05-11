@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assembly Line Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="screen">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Battery Line Dashboard</strong>
+          <span>Real-time Production Monitoring</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <div class="meta-box">
+          <span>Update Time</span>
+          <strong id="currentClock">00:00:00</strong>
+        </div>
+        <div class="meta-box">
+          <span>Status</span>
+          <strong id="lineStatusText">RUNNING</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="sidebar">
+        <div class="side-title">Dashboard</div>
+        <nav class="menu">
+          <a class="menu-item active" href="#">Assembly Dashboard</a>
+          <a class="menu-item" href="#">Abnormal Inside Station</a>
+          <a class="menu-item" href="#">Overall KPI Trend</a>
+          <a class="menu-item" href="#">ESD Status</a>
+        </nav>
+        <div class="side-footer">Monitoring screen style 16:9</div>
+      </aside>
+
+      <section class="content">
+        <div class="content-head">
+          <div>
+            <span class="section-tag">Line Assembly 1</span>
+            <h1 id="lineIdentity">LINE A</h1>
+          </div>
+          <div class="mode-chip">LIVE</div>
+        </div>
+
+        <section class="board">
+          <article class="panel identity-panel">
+            <div class="panel-title">Line Information</div>
+            <div class="identity-grid">
+              <div class="identity-row">
+                <span>Line</span>
+                <strong id="lineNameText">Assembly-L1</strong>
+              </div>
+              <div class="identity-row">
+                <span>WO</span>
+                <strong id="workOrderText">KATYQ000813</strong>
+              </div>
+              <div class="identity-row">
+                <span>Qty Target</span>
+                <strong id="woQtyText">325 pcs</strong>
+              </div>
+              <div class="identity-row highlight">
+                <span>Jam Kerja Aktual</span>
+                <strong id="effectiveWorkTime">00j 00m</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel achievement-panel">
+            <div class="panel-title">Achievement</div>
+            <div class="gauge" id="achievementGauge">
+              <div class="gauge-inner">
+                <span>Achievement</span>
+                <strong id="achievementNow">0%</strong>
+              </div>
+            </div>
+            <div class="triple-metric">
+              <div>
+                <span>Actual Output</span>
+                <strong id="actualOutputNow">0</strong>
+              </div>
+              <div>
+                <span>Ideal Output</span>
+                <strong id="idealOutputNow">0</strong>
+              </div>
+              <div>
+                <span>Gap</span>
+                <strong id="outputGapNow">0</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel quality-panel">
+            <div class="panel-title">Quality</div>
+            <div class="ring ring-green" id="yieldRing">
+              <div class="ring-inner">
+                <span>Yield Rate</span>
+                <strong id="yieldRateNow">0%</strong>
+              </div>
+            </div>
+            <div class="dual-metric">
+              <div>
+                <span>Gross Output</span>
+                <strong id="grossOutputNow">0</strong>
+              </div>
+              <div>
+                <span>Good Output</span>
+                <strong id="goodOutputNow">0</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel productivity-panel">
+            <div class="panel-title">Productivity</div>
+            <div class="ring ring-yellow" id="productivityRing">
+              <div class="ring-inner">
+                <span>Efficiency</span>
+                <strong id="lineEfficiencyNow">0%</strong>
+              </div>
+            </div>
+            <div class="dual-metric">
+              <div>
+                <span>Actual Work Time</span>
+                <strong id="actualWorkText">00:00</strong>
+              </div>
+              <div>
+                <span>Expected Work Time</span>
+                <strong id="expectedWorkText">00:00</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="footer-strip">
+          <div class="strip-card">
+            <span>Reject Total</span>
+            <strong id="rejectTotalText">0 pcs</strong>
+          </div>
+          <div class="strip-card">
+            <span>Top Reject Station</span>
+            <strong id="topRejectText">-</strong>
+          </div>
+          <div class="strip-card">
+            <span>Defect Rate</span>
+            <strong id="defectRateNow">0%</strong>
+          </div>
+          <div class="strip-card">
+            <span>Breakdown Time</span>
+            <strong id="breakdownTimeNow">0 min</strong>
+          </div>
+          <div class="strip-card">
+            <span>Running No Output</span>
+            <strong id="runningNoOutputNow">0 min</strong>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

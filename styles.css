@@ -1,0 +1,391 @@
+:root {
+  --bg: #1f1f21;
+  --bg-2: #17181b;
+  --panel: #232428;
+  --panel-soft: #2a2c30;
+  --line: #0b0b0d;
+  --text: #f2f4f7;
+  --muted: #a2acb8;
+  --cyan: #27d9ff;
+  --green: #29db62;
+  --yellow: #ffc421;
+  --red: #ff4242;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #111214;
+  color: var(--text);
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+.screen {
+  width: min(96vw, calc((100vh - 16px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  border: 2px solid #060608;
+  overflow: hidden;
+}
+
+.topbar {
+  height: 6.8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  background: #111214;
+  border-bottom: 2px solid #050608;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, var(--cyan), #0a71ff);
+  border-radius: 3px;
+}
+
+.brand strong,
+.panel-title,
+.gauge-inner strong,
+.ring-inner strong,
+.identity-row strong,
+.triple-metric strong,
+.dual-metric strong,
+.strip-card strong,
+.meta-box strong,
+.content-head h1 {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.brand strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.brand span,
+.meta-box span,
+.menu-item,
+.side-footer,
+.section-tag,
+.identity-row span,
+.triple-metric span,
+.dual-metric span,
+.strip-card span {
+  color: var(--muted);
+}
+
+.brand span {
+  font-size: 0.72rem;
+}
+
+.topbar-meta {
+  display: flex;
+  gap: 10px;
+}
+
+.meta-box {
+  min-width: 128px;
+  padding: 6px 10px;
+  border: 1px solid #30343b;
+  background: #1a1b1f;
+}
+
+.meta-box span {
+  display: block;
+  font-size: 0.68rem;
+}
+
+.meta-box strong {
+  display: block;
+  font-size: 0.96rem;
+}
+
+.workspace {
+  height: 93.2%;
+  display: grid;
+  grid-template-columns: 15% 85%;
+}
+
+.sidebar {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: #18191d;
+  border-right: 2px solid #050608;
+}
+
+.side-title {
+  padding: 12px 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  border-bottom: 2px solid #050608;
+}
+
+.menu {
+  display: grid;
+  align-content: start;
+}
+
+.menu-item {
+  padding: 12px 10px;
+  text-decoration: none;
+  border-bottom: 1px solid #09090b;
+  font-size: 0.8rem;
+}
+
+.menu-item.active {
+  color: #ffffff;
+  background: #20242a;
+  box-shadow: inset 4px 0 0 var(--cyan);
+}
+
+.side-footer {
+  padding: 8px 10px;
+  font-size: 0.66rem;
+  border-top: 2px solid #050608;
+}
+
+.content {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 10px;
+  gap: 10px;
+}
+
+.content-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 4px;
+}
+
+.section-tag {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.content-head h1 {
+  margin: 3px 0 0;
+  font-size: 1.2rem;
+}
+
+.mode-chip {
+  padding: 6px 12px;
+  border: 1px solid #39424d;
+  background: #1d2228;
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  background: var(--line);
+  border: 2px solid var(--line);
+}
+
+.panel {
+  background: var(--panel);
+  padding: 14px 16px 12px;
+  min-height: 0;
+}
+
+.panel-title {
+  margin-bottom: 10px;
+  font-size: 0.96rem;
+}
+
+.identity-panel,
+.achievement-panel,
+.quality-panel,
+.productivity-panel {
+  display: grid;
+}
+
+.identity-grid {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.identity-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--panel-soft);
+  border: 1px solid #32353b;
+}
+
+.identity-row strong {
+  font-size: 1.12rem;
+}
+
+.identity-row.highlight strong {
+  color: #ffffff;
+}
+
+.achievement-panel,
+.quality-panel,
+.productivity-panel {
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+}
+
+.gauge,
+.ring {
+  --size: min(15vw, 180px);
+  --thickness: 14px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 4px 0 10px;
+}
+
+.gauge {
+  background: conic-gradient(var(--cyan) calc(var(--progress, 0) * 1%), #4a4f57 0);
+}
+
+.ring-green {
+  background: conic-gradient(var(--green) calc(var(--progress, 0) * 1%), #4a4f57 0);
+}
+
+.ring-yellow {
+  background: conic-gradient(var(--yellow) calc(var(--progress, 0) * 1%), #4a4f57 0);
+}
+
+.gauge::before,
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: var(--thickness);
+  border-radius: 50%;
+  background: var(--panel);
+}
+
+.gauge-inner,
+.ring-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.gauge-inner span,
+.ring-inner span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.gauge-inner strong,
+.ring-inner strong {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.triple-metric {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--line);
+}
+
+.dual-metric {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  background: var(--line);
+}
+
+.triple-metric > div,
+.dual-metric > div {
+  padding: 10px 8px;
+  background: var(--panel-soft);
+  text-align: center;
+}
+
+.triple-metric span,
+.dual-metric span {
+  display: block;
+  font-size: 0.72rem;
+}
+
+.triple-metric strong,
+.dual-metric strong {
+  display: block;
+  font-size: 1.28rem;
+}
+
+.footer-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  background: var(--line);
+  border: 2px solid var(--line);
+}
+
+.strip-card {
+  padding: 10px 12px;
+  background: var(--panel);
+}
+
+.strip-card span {
+  display: block;
+  font-size: 0.72rem;
+}
+
+.strip-card strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 1200px), (max-height: 760px) {
+  .screen {
+    width: 100vw;
+    aspect-ratio: auto;
+    min-height: 100vh;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .footer-strip,
+  .triple-metric,
+  .dual-metric {
+    grid-template-columns: 1fr;
+  }
+}
